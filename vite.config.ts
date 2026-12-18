@@ -56,7 +56,7 @@ export default defineConfig({
         manualChunks: {
           react: ["react", "react-dom"],
           three: ["three", "three-stdlib"],
-          gsap: ["gsap", "gsap-trial", "@gsap/react"],
+          gsap: ["gsap", "@gsap/react"],
         },
       },
     },

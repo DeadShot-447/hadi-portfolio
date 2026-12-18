@@ -82,9 +82,9 @@ Node >= 18, port from `PORT`.
 
 ## Notes
 
-- `gsap-trial` (ScrollSmoother / SplitText) logs a trial notice in console and is for evaluation;
-  for commercial production swap it for the licensed GSAP Club plugins
-  (https://gsap.com/docs/v3/Installation/) imported from `gsap/ScrollSmoother` and `gsap/SplitText`.
+- GSAP 3.15 is 100% free, including ScrollSmoother and SplitText; both import from
+  `gsap/ScrollSmoother` and `gsap/SplitText` (no `gsap-trial` dependency, so no
+  trial redirect on deployed domains).
 - 3D character loads from `/models/character.enc` (AES-decrypted at runtime with the existing key in
   `src/components/Character/utils/character.ts`); renderer must support WebGL + WebCrypto (HTTPS or localhost).
 - Add your real social URLs and put your CV at `public/resume.pdf` (pointed to by `site.resumeUrl`).
