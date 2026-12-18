@@ -1,0 +1,219 @@
+/* language: CSS, file: src/components/styles/ThemeSwitcher.css
+   Small settings gear pinned top-right + drop-down theme dock.
+   Colors read the active theme tokens; geometry is fixed so theme flips
+   never shift layout. */
+
+.theme-dock {
+  position: fixed;
+  top: 10px;
+  right: 18px;
+  z-index: 10002;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.theme-gear {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  background: rgba(var(--bg-rgb), 0.62);
+  color: rgb(var(--text-rgb));
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(var(--text-rgb), 0.05);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s, color 0.3s, box-shadow 0.35s, background-color 0.3s;
+}
+
+.theme-gear svg {
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.theme-gear:hover,
+.theme-gear:focus-visible {
+  transform: scale(1.1);
+  border-color: rgb(var(--accent-rgb));
+  color: rgb(var(--accent-soft-rgb));
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.5),
+    0 6px 22px rgba(0, 0, 0, 0.35);
+}
+
+.theme-gear:hover svg,
+.theme-dock.is-open .theme-gear svg {
+  transform: rotate(90deg);
+}
+
+.theme-dock.is-open .theme-gear {
+  border-color: rgb(var(--accent-rgb));
+  color: rgb(var(--accent-soft-rgb));
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.45);
+}
+
+.theme-panel {
+  pointer-events: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 290px;
+  max-width: calc(100vw - 24px);
+  padding: 14px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  background: rgba(var(--surface-rgb), 0.92);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55),
+    0 0 34px rgba(var(--accent-rgb), 0.16),
+    inset 0 0 0 1px rgba(var(--text-rgb), 0.04);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.96);
+  transform-origin: top right;
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s linear 0.38s;
+}
+
+.theme-dock.is-open .theme-panel {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 0s;
+}
+
+.theme-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 12px;
+}
+
+.theme-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: rgb(var(--text-rgb));
+}
+
+.theme-panel-active {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: rgb(var(--accent-soft-rgb));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 8px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--text-rgb), 0.09);
+  background: rgba(var(--text-rgb), 0.035);
+  color: rgb(var(--text-rgb));
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
+}
+
+.theme-swatch:hover,
+.theme-swatch:focus-visible {
+  transform: translateY(-1px) scale(1.03);
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--text-rgb), 0.07);
+}
+
+.theme-swatch.is-active {
+  border-color: rgb(var(--accent-rgb));
+  background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.22);
+}
+
+.theme-chip {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.theme-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.theme-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-note {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+  opacity: 0.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.theme-panel-foot {
+  margin: 11px 0 0;
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.5px;
+  color: rgba(var(--text-rgb), 0.45);
+}
+
+@media only screen and (min-width: 1200px) {
+  .theme-dock {
+    top: 28px;
+    right: 22px;
+  }
+}
+
+@media only screen and (max-width: 420px) {
+  .theme-dock {
+    right: 12px;
+  }
+  .theme-panel {
+    width: 264px;
+    padding: 12px;
+  }
+  .theme-grid {
+    gap: 6px;
+  }
+  .theme-swatch {
+    padding: 7px;
+  }
+}

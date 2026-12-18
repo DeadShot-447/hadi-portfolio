@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="80%">
+      <stop offset="0%" stop-color="#2a0a1f"/>
+      <stop offset="55%" stop-color="#13050f"/>
+      <stop offset="100%" stop-color="#070207"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffe6f2" stop-opacity="0.92"/>
+      <stop offset="35%" stop-color="#d9a7c9" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="#8a4fd6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2a0b25" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd0e6"/>
+      <stop offset="40%" stop-color="#ff2e7e"/>
+      <stop offset="100%" stop-color="#b26bff"/>
+    </linearGradient>
+    <filter id="blur60" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="blur10" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="blur3" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="390" rx="330" ry="250" fill="#ff2e7e" opacity="0.38" filter="url(#blur60)"/>
+  <ellipse cx="470" cy="520" rx="200" ry="160" fill="#7c2bd9" opacity="0.35" filter="url(#blur60)"/>
+
+  <!-- neon halo ring behind the arch -->
+  <g transform="rotate(-14 600 380)">
+    <ellipse cx="600" cy="380" rx="310" ry="112" fill="none" stroke="#ff2e7e" stroke-width="28" opacity="0.6" filter="url(#blur10)"/>
+    <ellipse cx="600" cy="380" rx="310" ry="112" fill="none" stroke="url(#ring)" stroke-width="9"/>
+    <ellipse cx="600" cy="380" rx="310" ry="112" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- sculpted arch relic -->
+  <path d="M470 640 V372 A130 130 0 0 1 730 372 V640 Z" fill="url(#stone)" opacity="0.92"/>
+  <path d="M470 640 V372 A130 130 0 0 1 730 372 V640 Z" fill="none" stroke="#ffd0e6" stroke-width="2.5" opacity="0.55"/>
+  <path d="M512 640 V380 A88 88 0 0 1 688 380 V640 Z" fill="#0b0409" opacity="0.82"/>
+  <path d="M512 640 V380 A88 88 0 0 1 688 380 V640 Z" fill="none" stroke="#ff4d9d" stroke-width="3" opacity="0.8" filter="url(#blur3)"/>
+  <path d="M546 640 V392 A54 54 0 0 1 654 392 V640 Z" fill="url(#stone)" opacity="0.55"/>
+
+  <!-- rim light and highlights -->
+  <path d="M470 640 V372 A130 130 0 0 1 730 372" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.55" filter="url(#blur3)"/>
+  <ellipse cx="558" cy="300" rx="46" ry="70" fill="#ffffff" opacity="0.28" transform="rotate(-20 558 300)" filter="url(#blur10)"/>
+
+  <!-- base slab -->
+  <rect x="430" y="640" width="340" height="14" rx="7" fill="#ff4d9d" opacity="0.8"/>
+  <rect x="450" y="654" width="300" height="6" rx="3" fill="#b26bff" opacity="0.55"/>
+  <ellipse cx="600" cy="700" rx="260" ry="26" fill="#ff2e7e" opacity="0.35" filter="url(#blur10)"/>
+</svg>

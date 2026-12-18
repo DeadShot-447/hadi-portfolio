@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b080c" />
+    <title>Hadi — Web Developer &amp; Designer</title>
+    <meta
+      name="description"
+      content="Portfolio of Hadi, a web developer and designer building fast, responsive, and modern web experiences. Contact: webhadi02@gmail.com"
+    />
+    <meta name="author" content="Hadi" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="__SITE_URL__" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hadi — Web Developer & Designer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Hadi — web developer and designer. Fast, responsive, modern web experiences."
+    />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:site_name" content="Hadi" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hadi — Web Developer & Designer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio of Hadi — web developer and designer."
+    />
+
+    <!-- Fonts: direct stylesheet in the head so it fetches in parallel with the
+         app bundle instead of blocking CSS parse through an @import. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+    />
+
+    <!-- Theme bootstrap: apply the saved palette before first paint (no flash). -->
+    <script>
+      (function () {
+        try {
+          var allowed = /^(afterglow|sapphire|emerald|crimson|violet|gold|arctic|lime)$/;
+          var t = localStorage.getItem("hadi-theme");
+          if (t && allowed.test(t)) {
+            document.documentElement.setAttribute("data-theme", t);
+            var bg = { afterglow: "#0b0409", sapphire: "#050a18", emerald: "#04100b", crimson: "#0f0507", violet: "#0a0515", gold: "#0f0b04", arctic: "#06090f", lime: "#060b05" };
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta && bg[t]) meta.setAttribute("content", bg[t]);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Hadi",
+        "email": "mailto:webhadi02@gmail.com",
+        "url": "__SITE_URL__",
+        "jobTitle": "Web Developer & Designer"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

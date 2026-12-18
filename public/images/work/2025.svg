@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="80%">
+      <stop offset="0%" stop-color="#280a1d"/>
+      <stop offset="55%" stop-color="#12050e"/>
+      <stop offset="100%" stop-color="#070207"/>
+    </radialGradient>
+    <radialGradient id="sphere" cx="36%" cy="30%" r="78%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="18%" stop-color="#ffb3d6" stop-opacity="0.8"/>
+      <stop offset="48%" stop-color="#ff2e7e" stop-opacity="0.55"/>
+      <stop offset="80%" stop-color="#6d28d9" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1b0722" stop-opacity="0.95"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b26bff" stop-opacity="0.2"/>
+      <stop offset="25%" stop-color="#ff4d9d"/>
+      <stop offset="55%" stop-color="#ffd0e6"/>
+      <stop offset="80%" stop-color="#ff2e7e"/>
+      <stop offset="100%" stop-color="#7c2bd9" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="swirl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#ff8fc4" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#b26bff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur60" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="blur12" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <clipPath id="ballClip">
+      <circle cx="600" cy="370" r="178"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="390" rx="330" ry="250" fill="#ff2e7e" opacity="0.42" filter="url(#blur60)"/>
+  <ellipse cx="740" cy="300" rx="220" ry="200" fill="#7c2bd9" opacity="0.38" filter="url(#blur60)"/>
+
+  <!-- orbit ring behind -->
+  <ellipse cx="600" cy="385" rx="330" ry="96" fill="none" stroke="#ff2e7e" stroke-width="26" opacity="0.5" transform="rotate(-16 600 385)" filter="url(#blur12)"/>
+
+  <!-- glass sphere -->
+  <circle cx="600" cy="370" r="178" fill="url(#sphere)"/>
+  <g clip-path="url(#ballClip)">
+    <path d="M400 430 C 480 340, 560 480, 660 380 S 820 320, 850 400" fill="none" stroke="url(#swirl)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M420 500 C 520 400, 600 540, 700 440 S 800 400, 850 460" fill="none" stroke="url(#swirl)" stroke-width="14" opacity="0.8" stroke-linecap="round"/>
+    <ellipse cx="540" cy="270" rx="60" ry="34" fill="#ffffff" opacity="0.55" transform="rotate(-28 540 270)" filter="url(#blur12)"/>
+  </g>
+  <circle cx="600" cy="370" r="178" fill="none" stroke="#ffd0e6" stroke-width="2" opacity="0.6"/>
+
+  <!-- orbit ring front half -->
+  <g transform="rotate(-16 600 385)">
+    <path d="M270 385 A330 96 0 0 0 930 385" fill="none" stroke="url(#orbit)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M270 385 A330 96 0 0 0 930 385" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  </g>
+  <!-- satellite bead -->
+  <circle cx="922" cy="330" r="10" fill="#ffd0e6"/>
+  <circle cx="922" cy="330" r="22" fill="#ff4d9d" opacity="0.55" filter="url(#blur12)"/>
+</svg>

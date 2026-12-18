@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="78%">
+      <stop offset="0%" stop-color="#2c0a20"/>
+      <stop offset="55%" stop-color="#150611"/>
+      <stop offset="100%" stop-color="#080208"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd0e6" stop-opacity="0.92"/>
+      <stop offset="38%" stop-color="#ff4d9d" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#7c2bd9" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="petal2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#ff7cc0" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#b26bff" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="core" cx="40%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#ff9dcd"/>
+      <stop offset="100%" stop-color="#b0146a"/>
+    </radialGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="385" rx="330" ry="250" fill="#ff2e7e" opacity="0.42" filter="url(#glow)"/>
+  <ellipse cx="640" cy="420" rx="230" ry="220" fill="#7c2bd9" opacity="0.35" filter="url(#glow)"/>
+
+  <g transform="translate(600 380)" filter="url(#soft)">
+    <g opacity="0.9">
+      <ellipse rx="188" ry="66" transform="rotate(0)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(45)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(90)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(135)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(180)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(225)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(270)" fill="url(#petal)"/>
+      <ellipse rx="188" ry="66" transform="rotate(315)" fill="url(#petal)"/>
+    </g>
+    <g opacity="0.8" transform="rotate(22.5)">
+      <ellipse rx="112" ry="40" transform="rotate(0)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(45)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(90)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(135)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(180)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(225)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(270)" fill="url(#petal2)"/>
+      <ellipse rx="112" ry="40" transform="rotate(315)" fill="url(#petal2)"/>
+    </g>
+    <circle r="46" fill="url(#core)"/>
+    <ellipse cx="-16" cy="-18" rx="16" ry="9" fill="#ffffff" opacity="0.75" transform="rotate(-30)"/>
+  </g>
+
+  <ellipse cx="820" cy="150" rx="140" ry="70" fill="#b26bff" opacity="0.22" filter="url(#glow)"/>
+  <ellipse cx="330" cy="620" rx="150" ry="70" fill="#ff4d9d" opacity="0.22" filter="url(#glow)"/>
+</svg>

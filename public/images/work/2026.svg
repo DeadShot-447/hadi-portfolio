@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#270a1c"/>
+      <stop offset="55%" stop-color="#12050e"/>
+      <stop offset="100%" stop-color="#070207"/>
+    </radialGradient>
+    <linearGradient id="chromeA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd0e6"/>
+      <stop offset="30%" stop-color="#ff2e7e"/>
+      <stop offset="62%" stop-color="#7c2bd9"/>
+      <stop offset="100%" stop-color="#ff9dcd"/>
+    </linearGradient>
+    <linearGradient id="chromeB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b26bff"/>
+      <stop offset="45%" stop-color="#ff4d9d"/>
+      <stop offset="80%" stop-color="#ffe6f2"/>
+      <stop offset="100%" stop-color="#5b21b6"/>
+    </linearGradient>
+    <linearGradient id="chromeC" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#ff77bd" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7c2bd9" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="blur60" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="blur12" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="385" rx="360" ry="230" fill="#ff2e7e" opacity="0.4" filter="url(#blur60)"/>
+  <ellipse cx="420" cy="480" rx="240" ry="180" fill="#7c2bd9" opacity="0.4" filter="url(#blur60)"/>
+
+  <!-- glow echoes -->
+  <g filter="url(#blur12)" opacity="0.7" fill="none">
+    <circle cx="500" cy="385" r="168" stroke="#ff2e7e" stroke-width="42"/>
+    <circle cx="700" cy="385" r="168" stroke="#8b3dff" stroke-width="42"/>
+  </g>
+
+  <!-- interlocking prism rings -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="500" cy="385" r="168" stroke="url(#chromeA)" stroke-width="34"/>
+    <path d="M500 217 A168 168 0 0 1 668 385" stroke="#ffffff" stroke-width="4" opacity="0.75"/>
+    <path d="M332 430 A168 168 0 0 0 430 540" stroke="#ffffff" stroke-width="3" opacity="0.45"/>
+
+    <!-- right ring, mirrored layering to sell the over/under knot -->
+    <path d="M700 217 A168 168 0 1 1 532 385" stroke="url(#chromeB)" stroke-width="34"/>
+    <path d="M700 553 A168 168 0 0 0 868 385" stroke="url(#chromeB)" stroke-width="34" opacity="0"/>
+    <path d="M700 553 A168 168 0 0 0 868 385" stroke="url(#chromeC)" stroke-width="34"/>
+    <path d="M760 254 A168 168 0 0 1 846 322" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+
+    <!-- vertical accent loop -->
+    <ellipse cx="600" cy="385" rx="66" ry="238" stroke="url(#chromeC)" stroke-width="14" opacity="0.55" transform="rotate(18 600 385)"/>
+    <ellipse cx="600" cy="385" rx="66" ry="238" stroke="#ffffff" stroke-width="2" opacity="0.5" transform="rotate(18 600 385)"/>
+  </g>
+
+  <!-- highlights -->
+  <ellipse cx="452" cy="280" rx="52" ry="18" fill="#ffffff" opacity="0.6" transform="rotate(-32 452 280)" filter="url(#blur12)"/>
+  <ellipse cx="748" cy="280" rx="44" ry="15" fill="#ffd0e6" opacity="0.55" transform="rotate(32 748 280)" filter="url(#blur12)"/>
+  <circle cx="600" cy="385" r="12" fill="#ffe6f2"/>
+  <circle cx="600" cy="385" r="44" fill="#ff4d9d" opacity="0.5" filter="url(#blur12)"/>
+</svg>

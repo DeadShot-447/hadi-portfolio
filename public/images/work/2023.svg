@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#260a1c"/>
+      <stop offset="55%" stop-color="#12050e"/>
+      <stop offset="100%" stop-color="#070207"/>
+    </radialGradient>
+    <linearGradient id="ribbonA" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ff2e7e"/>
+      <stop offset="45%" stop-color="#ff77bd"/>
+      <stop offset="100%" stop-color="#b26bff"/>
+    </linearGradient>
+    <linearGradient id="ribbonB" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#b26bff"/>
+      <stop offset="55%" stop-color="#ff4d9d"/>
+      <stop offset="100%" stop-color="#ffd0e6"/>
+    </linearGradient>
+    <filter id="blur60" x="-50%" y="-80%" width="200%" height="260%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+    <filter id="blur14" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="600" cy="380" rx="420" ry="180" fill="#ff2e7e" opacity="0.35" filter="url(#blur60)"/>
+  <ellipse cx="760" cy="300" rx="240" ry="170" fill="#7c2bd9" opacity="0.35" filter="url(#blur60)"/>
+
+  <!-- glow echoes -->
+  <g filter="url(#blur14)" opacity="0.75" fill="none" stroke-linecap="round">
+    <path d="M-40 470 C 220 250, 430 640, 660 420 S 1040 240, 1260 390" stroke="#ff2e7e" stroke-width="44" opacity="0.55"/>
+    <path d="M-40 560 C 260 380, 470 690, 730 480 S 1060 340, 1260 470" stroke="#b26bff" stroke-width="34" opacity="0.45"/>
+  </g>
+
+  <!-- ribbon layers -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 470 C 220 250, 430 640, 660 420 S 1040 240, 1260 390" stroke="url(#ribbonA)" stroke-width="34"/>
+    <path d="M-40 500 C 230 300, 445 665, 690 445 S 1050 280, 1260 420" stroke="url(#ribbonB)" stroke-width="14" opacity="0.9"/>
+    <path d="M-40 560 C 260 380, 470 690, 730 480 S 1060 340, 1260 470" stroke="url(#ribbonA)" stroke-width="22" opacity="0.85"/>
+    <path d="M-40 600 C 290 430, 500 715, 760 520 S 1070 390, 1260 500" stroke="url(#ribbonB)" stroke-width="8" opacity="0.7"/>
+    <path d="M-40 430 C 200 220, 400 600, 620 390 S 1020 210, 1260 350" stroke="#ffd0e6" stroke-width="3" opacity="0.75"/>
+  </g>
+
+  <!-- specular glints -->
+  <ellipse cx="305" cy="365" rx="70" ry="16" fill="#ffffff" opacity="0.5" filter="url(#blur14)"/>
+  <ellipse cx="880" cy="330" rx="90" ry="14" fill="#ffd0e6" opacity="0.5" filter="url(#blur14)"/>
+</svg>

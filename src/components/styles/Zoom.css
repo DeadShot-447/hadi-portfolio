@@ -1,0 +1,159 @@
+/* Condition-driven hover zoom — scale + glow when the cursor enters an element.
+   Elements animated by revealFX receive `.fx-done` after their entrance tween
+   completes and the inline transform is cleared, so CSS transitions never smear
+   the GSAP reveal. Elements below that GSAP does not animate carry their own
+   transition directly. All colors read the active theme tokens. */
+
+.fx-done {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), text-shadow 0.45s,
+    filter 0.45s, box-shadow 0.45s, color 0.3s;
+}
+
+/* ---------- nav ---------- */
+.navbar-title {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s,
+    text-shadow 0.45s;
+}
+.navbar-title:hover,
+.navbar-title:focus-visible {
+  transform: scale(1.1);
+  color: rgb(var(--accent-soft-rgb));
+  text-shadow: 0 0 22px rgba(var(--accent-rgb), 0.75);
+}
+
+.navbar-connect {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s,
+    text-shadow 0.45s;
+}
+.navbar-connect:hover,
+.navbar-connect:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+  color: rgb(var(--accent-soft-rgb));
+  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.7);
+}
+
+.header ul li a {
+  display: inline-block;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s;
+}
+.header ul li a:hover,
+.header ul li a:focus-visible {
+  transform: scale(1.14);
+  color: var(--accentColor);
+}
+
+/* ---------- fixed side controls ---------- */
+@media only screen and (min-width: 768px) {
+  .resume-button {
+    transform-origin: right bottom;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s;
+  }
+  .resume-button:hover,
+  .resume-button:focus-visible {
+    transform: scale(1.1);
+  }
+}
+
+/* ---------- section headings (revealed by revealFX → .fx-done) ---------- */
+.about-me h3.title,
+.work-section h2,
+.contact-section h3 {
+  transform-origin: left center;
+}
+.about-me h3.title:hover,
+.work-section h2:hover,
+.contact-section h3:hover,
+.whatIDO h2.title:hover {
+  transform: scale(1.04);
+  text-shadow: 0 0 28px rgba(var(--accent-rgb), 0.45);
+}
+.whatIDO h2.title {
+  transform-origin: left center;
+}
+.career-section h2,
+.techstack h2 {
+  transform-origin: center;
+}
+.career-section h2:hover,
+.techstack h2:hover {
+  transform: scale(1.03);
+  filter: drop-shadow(0 0 24px rgba(var(--accent2-rgb), 0.5));
+}
+
+/* ---------- about ---------- */
+.about-me h3.title:hover {
+  color: rgb(var(--accent-soft-rgb));
+}
+
+/* ---------- what i do tags ---------- */
+.what-tags {
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.what-tags:hover {
+  transform: scale(1.14) translateY(-2px);
+  background-color: rgba(var(--accent-rgb), 0.22);
+  border-color: var(--accentColor);
+  box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.35);
+}
+
+/* ---------- work cards ---------- */
+.work-title {
+  transform-origin: left top;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.work-box:hover .work-title {
+  transform: scale(1.04);
+}
+.work-image a:hover .work-link {
+  transform: scale(1.15);
+}
+
+/* ---------- career rows ---------- */
+.career-info-box {
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.career-info-box:hover {
+  transform: scale(1.025) translateX(10px);
+}
+.career-info-box:hover p {
+  color: rgb(var(--text-rgb));
+}
+
+/* ---------- contact ---------- */
+.contact-box h2 {
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.contact-box h2:hover {
+  transform: scale(1.03);
+}
+.contact-box p a {
+  display: inline-block;
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s,
+    text-shadow 0.4s;
+}
+.contact-box p a:hover,
+.contact-box p a:focus-visible {
+  transform: scale(1.06);
+  color: var(--accentColor);
+  text-shadow: 0 0 18px rgba(var(--accent-rgb), 0.55);
+}
+a.contact-social {
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s,
+    border-color 0.3s, text-shadow 0.45s;
+}
+a.contact-social:hover,
+a.contact-social:focus-visible {
+  transform: scale(1.05) translateX(6px);
+  color: rgb(var(--accent-soft-rgb));
+  border-color: var(--accentColor);
+  text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.55);
+}
